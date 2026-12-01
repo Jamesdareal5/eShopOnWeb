@@ -1,15 +1,15 @@
 name: eShopOnWeb Build and Test
 
 #Triggers (uncomment line below to use it)
-#on: [push, workflow_dispatch]
+on: [push, workflow_dispatch]
 
 #Environment variables https://docs.github.com/en/actions/learn-github-actions/environment-variables
 env:
-  RESOURCE-GROUP: rg-eshoponweb-NAME
-  LOCATION: westeurope
+  RESOURCE-GROUP: rg-eshoponweb-james-8050894
+  LOCATION: westus2
   TEMPLATE-FILE: infra/webapp.bicep
-  SUBSCRIPTION-ID: YOUR-SUBS-ID
-  WEBAPP-NAME: eshoponweb-webapp-NAME
+  SUBSCRIPTION-ID: 2f1a5da3-2833-4893-af83-cfce8c59272e
+  WEBAPP-NAME: eshoponweb-webapp-james-8050894
 
 jobs:
   #Build, test and publish .net web project in repository
@@ -40,7 +40,6 @@ jobs:
         with:
           name: .net-app
           path: ${{env.DOTNET_ROOT}}/app.zip
-
       # upload the bicep template as artifacts for next job
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v5
@@ -61,20 +60,17 @@ jobs:
         with:
           name: .net-app
           path: .net-app
-
       #Download the bicep templates from previous job
       - name: Download artifact from build job
         uses: actions/download-artifact@v6
         with:
           name: bicep-template
           path: bicep-template
-
       #Login in your azure subscription using a service principal (credentials stored as GitHub Secret in repo)
       - name: Azure Login
         uses: azure/login@v2
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
-
       # Deploy Azure WebApp using Bicep file
       - name: deploy
         uses: azure/arm-deploy@v2
@@ -84,7 +80,6 @@ jobs:
           template: bicep-template/webapp.bicep
           parameters: "webAppName=${{ env.WEBAPP-NAME }} location=${{ env.LOCATION }}"
           failOnStdErr: false
-
       # Publish website to Azure App Service (WebApp)
       # Step disabled due to issue where the site sometimes can't be found: https://github.com/microsoft/pipelines-appservice-lib/issues/56. Instead deploy using CLI
       - name: Publish Website to WebApp
@@ -94,7 +89,6 @@ jobs:
           type: ZIP
           app-name: ${{ env.WEBAPP-NAME  }}
           package: .net-app/app.zip
-
       # Publish website to Azure App Service using CLI (WebApp)
       - name: Publish Website to WebApp
         uses: Azure/cli@v2
