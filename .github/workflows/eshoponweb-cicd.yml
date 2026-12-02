@@ -6,7 +6,7 @@ on: [push, workflow_dispatch]
 #Environment variables https://docs.github.com/en/actions/learn-github-actions/environment-variables
 env:
   RESOURCE-GROUP: rg-eshoponweb-james-8050894
-  LOCATION: westus2
+  LOCATION: centralus
   TEMPLATE-FILE: infra/webapp.bicep
   SUBSCRIPTION-ID: 2f1a5da3-2833-4893-af83-cfce8c59272e
   WEBAPP-NAME: eshoponweb-webapp-james-8050894
